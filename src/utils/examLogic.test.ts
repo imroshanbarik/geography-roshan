@@ -10,9 +10,13 @@ import {
   validateStudentInfo,
 } from './examLogic';
 import { parseAttempts, serializeAttempts } from './storage';
-import { ALL_TESTS, CHAPTER_TESTS, MODEL_SET_TESTS } from '../data/index';
+import { ALL_TESTS, CHAPTER_TESTS, CREATOR_INFO, MODEL_SET_TESTS } from '../data/index';
 
 test('syllabus dataset contains all 6 chapters and 3 book model sets with valid 4-option MCQs', () => {
+  assert.equal(CREATOR_INFO.nameEnglish, 'Roshan Barik');
+  assert.equal(CREATOR_INFO.nameOdia, 'ରୋଶନ ବାରିକ');
+  assert.equal(CREATOR_INFO.designation, 'TGT Arts');
+  assert.equal(CREATOR_INFO.schoolNameOdia, 'ଶିବତଲା ପଞ୍ଚାୟତ ସରକାରୀ ଉଚ୍ଚ ବିଦ୍ୟାଳୟ, ଶିବତଲା');
   assert.equal(CHAPTER_TESTS.length, 6);
   assert.equal(MODEL_SET_TESTS.length, 3);
   assert.equal(ALL_TESTS.length, 9);

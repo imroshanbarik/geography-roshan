@@ -95,15 +95,18 @@ export function HomeView({ attempts, onSelectTest, onOpenHistory }: HomeViewProp
             </p>
 
             {/* Creator & Teacher Identity Line */}
-            <div className="mt-6 flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white/95 p-3.5">
+            <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-white/95 p-3.5 sm:items-center">
               <TeacherEmblem size="sm" />
-              <div className="min-w-0">
-                <p className="text-xs font-medium text-slate-600">
-                  {CREATOR_INFO.roleOdia} · {CREATOR_INFO.roleEnglish}
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-semibold text-sky-700">
+                  {CREATOR_INFO.roleOdia} · {CREATOR_INFO.roleEnglish} ({CREATOR_INFO.designation})
                 </p>
                 <p className="mt-0.5 text-base font-bold leading-snug text-slate-900">
-                  {CREATOR_INFO.nameOdia}{' '}
+                  <span className="font-odia">{CREATOR_INFO.nameOdia}</span>{' '}
                   <span className="font-semibold text-sky-800">({CREATOR_INFO.nameEnglish})</span>
+                </p>
+                <p className="mt-0.5 break-words font-odia text-xs font-medium leading-relaxed text-slate-600">
+                  {CREATOR_INFO.schoolNameOdia}
                 </p>
               </div>
             </div>
@@ -448,17 +451,21 @@ export function HomeView({ attempts, onSelectTest, onOpenHistory }: HomeViewProp
       >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-4">
+            <div className="flex items-start gap-4 sm:items-center">
               <TeacherEmblem size="lg" />
-              <div>
+              <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold text-indigo-700">
                   {CREATOR_INFO.roleOdia} · {CREATOR_INFO.roleEnglish}
                 </p>
-                <h2 className="mt-1 text-2xl font-extrabold text-slate-900">
+                <h2 className="mt-1 font-odia text-2xl font-extrabold text-slate-900">
                   {CREATOR_INFO.nameOdia}
                 </h2>
-                <p className="text-sm font-semibold text-slate-600">
-                  {CREATOR_INFO.nameEnglish}
+                <p className="text-sm font-semibold text-slate-700">
+                  {CREATOR_INFO.nameEnglish}{' '}
+                  <span className="text-indigo-700">· {CREATOR_INFO.designation}</span>
+                </p>
+                <p className="mt-1 break-words font-odia text-xs font-medium leading-relaxed text-slate-600">
+                  {CREATOR_INFO.schoolNameOdia}
                 </p>
               </div>
             </div>

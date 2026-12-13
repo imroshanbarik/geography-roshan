@@ -148,12 +148,20 @@ export default function App() {
       {screen !== 'exam' && (
         <footer className="no-print border-t border-slate-200 bg-white">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <div>
+            <div className="min-w-0">
               <p className="font-bold text-slate-900">
                 ନବମ ଶ୍ରେଣୀ ଭୂଗୋଳ ପରୀକ୍ଷା · Class 9 Geography (Odia Medium)
               </p>
-              <p className="mt-0.5 text-xs text-slate-500">
-                {CREATOR_INFO.roleOdia}: {CREATOR_INFO.nameOdia} ({CREATOR_INFO.nameEnglish})
+              <p className="mt-1 text-xs text-slate-700">
+                {CREATOR_INFO.roleOdia}:{' '}
+                <span className="font-odia font-semibold text-slate-900">
+                  {CREATOR_INFO.nameOdia}
+                </span>{' '}
+                ({CREATOR_INFO.nameEnglish}) ·{' '}
+                <span className="font-semibold text-sky-800">{CREATOR_INFO.designation}</span>
+              </p>
+              <p className="mt-0.5 break-words font-odia text-xs leading-relaxed text-slate-600">
+                {CREATOR_INFO.schoolNameOdia}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600">

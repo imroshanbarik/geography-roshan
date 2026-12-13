@@ -12,8 +12,10 @@ export const ODIA_OPTION_LABELS = ['କ', 'ଖ', 'ଗ', 'ଘ'] as const;
 export const CREATOR_INFO = {
   nameEnglish: 'Roshan Barik',
   nameOdia: 'ରୋଶନ ବାରିକ',
-  roleEnglish: 'Creator & Geography Teacher',
-  roleOdia: 'ସୃଷ୍ଟିକର୍ତ୍ତା ଓ ଭୂଗୋଳ ଶିକ୍ଷକ',
+  designation: 'TGT Arts',
+  roleEnglish: 'Creator & Teacher',
+  roleOdia: 'ସୃଷ୍ଟିକର୍ତ୍ତା ଓ ଶିକ୍ଷକ',
+  schoolNameOdia: 'ଶିବତଲା ପଞ୍ଚାୟତ ସରକାରୀ ଉଚ୍ଚ ବିଦ୍ୟାଳୟ, ଶିବତଲା',
   curriculumOdia: 'ନବମ ଶ୍ରେଣୀ ଭୂଗୋଳ — ଓଡ଼ିଶା ମାଧ୍ୟମିକ ଶିକ୍ଷା ପରିଷଦ (BSE) ପାଠ୍ୟକ୍ରମ',
   curriculumEnglish: 'Class 9 Geography · Odia Medium Textbook & Model Sets',
 };

@@ -107,18 +107,22 @@ export function ReportCardView({
         {/* Colourful Report Header */}
         <div className="bg-gradient-to-r from-sky-700 via-indigo-700 to-teal-700 p-6 text-white sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-4">
+            <div className="flex items-start gap-4 sm:items-center">
               <TeacherEmblem size="md" />
-              <div>
+              <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold text-sky-100">
                   {CREATOR_INFO.curriculumOdia}
                 </p>
                 <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">
                   ଛାତ୍ର ମୂଲ୍ୟାୟନ ରିପୋର୍ଟ କାର୍ଡ
                 </h1>
-                <p className="mt-0.5 text-xs font-medium text-sky-100">
-                  Student Report Card · {CREATOR_INFO.roleOdia}: {CREATOR_INFO.nameOdia} (
-                  {CREATOR_INFO.nameEnglish})
+                <p className="mt-1 text-xs font-medium text-sky-100">
+                  Student Report Card · {CREATOR_INFO.roleOdia}:{' '}
+                  <span className="font-odia font-semibold text-white">{CREATOR_INFO.nameOdia}</span>{' '}
+                  ({CREATOR_INFO.nameEnglish}, {CREATOR_INFO.designation})
+                </p>
+                <p className="mt-0.5 break-words font-odia text-xs leading-relaxed text-sky-100/95">
+                  {CREATOR_INFO.schoolNameOdia}
                 </p>
               </div>
             </div>
@@ -251,9 +255,13 @@ export function ReportCardView({
               {/* Teacher Remark */}
               <div className="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-4">
                 <p className="text-xs font-bold text-indigo-800">
-                  ଶିକ୍ଷକଙ୍କ ମନ୍ତବ୍ୟ · {CREATOR_INFO.nameOdia} ({CREATOR_INFO.nameEnglish})
+                  ଶିକ୍ଷକଙ୍କ ମନ୍ତବ୍ୟ · <span className="font-odia">{CREATOR_INFO.nameOdia}</span> (
+                  {CREATOR_INFO.nameEnglish}, {CREATOR_INFO.designation})
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-slate-800">
+                <p className="mt-0.5 break-words font-odia text-xs font-medium leading-relaxed text-indigo-700/90">
+                  {CREATOR_INFO.schoolNameOdia}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-800">
                   “{attempt.grade.remarkOdia}”
                 </p>
               </div>
@@ -409,17 +417,27 @@ export function ReportCardView({
 
         {/* Printable Footer Signature */}
         <div className="mt-8 flex flex-col justify-between gap-4 border-t border-slate-300 pt-5 text-xs text-slate-600 sm:flex-row sm:items-end">
-          <div>
+          <div className="min-w-0">
             <p className="font-bold text-slate-900">
               {CREATOR_INFO.curriculumOdia}
             </p>
-            <p className="mt-0.5">
-              {CREATOR_INFO.roleOdia}: {CREATOR_INFO.nameOdia} ({CREATOR_INFO.nameEnglish})
+            <p className="mt-1 text-slate-700">
+              {CREATOR_INFO.roleOdia}:{' '}
+              <span className="font-odia font-semibold text-slate-900">{CREATOR_INFO.nameOdia}</span>{' '}
+              ({CREATOR_INFO.nameEnglish}) · {CREATOR_INFO.designation}
+            </p>
+            <p className="mt-0.5 break-words font-odia leading-relaxed text-slate-600">
+              {CREATOR_INFO.schoolNameOdia}
             </p>
           </div>
-          <div className="sm:text-right">
+          <div className="shrink-0 sm:text-right">
             <p className="font-semibold text-slate-800">ଶିକ୍ଷକଙ୍କ ସ୍ୱାକ୍ଷର / Teacher Verification</p>
-            <p className="mt-1 font-bold text-sky-800">{CREATOR_INFO.nameEnglish}</p>
+            <p className="mt-1 font-bold text-sky-800">
+              {CREATOR_INFO.nameEnglish} · {CREATOR_INFO.designation}
+            </p>
+            <p className="mt-0.5 break-words font-odia text-xs text-slate-600">
+              {CREATOR_INFO.schoolNameOdia}
+            </p>
           </div>
         </div>
       </section>
